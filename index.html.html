@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faza Store | Ofertas Shopee</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (VARIÁVEIS) --- */
+        :root {
+            /* NOVAS CORES BASEADAS NA IMAGEM */
+            --primary: #FF4D4D; /* Vermelho vibrante para promoções */
+            --primary-dark: #CC0000; /* Vermelho escuro */
+            --secondary: #FFD700; /* Amarelo ouro para destaques */
+            --accent: #00BFFF; /* Azul brilhante para detalhes */
+            --bg-dark: #0A0A0A; /* Preto mais profundo */
+            --bg-card: rgba(30, 30, 30, 0.85); /* Cards com transparência */
+            --text-light: #FFFFFF; /* Branco puro */
+            --text-gray: #CCCCCC; /* Cinza claro */
+            --gradient: linear-gradient(135deg, #FF4D4D 0%, #FFD700 100%); /* Gradiente vermelho-amarelo */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            /* NOVO BACKGROUND DO POSTIMAGE */
+            background-image: url('https://i.postimg.cc/R6Bjk0K9/fundo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Overlay escuro para melhor contraste sobre o background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.7) 50%, rgba(10, 10, 10, 0.9) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--primary);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+            filter: drop-shadow(0 0 8px rgba(255, 77, 77, 0.6));
+            transition: transform 0.3s;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Menu de Navegação Desktop */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+            color: var(--text-light);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO SECTION (BANNER) --- */
+        .hero {
+            text-align: center;
+            padding: 40px 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 77, 77, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-top: 15px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(255, 77, 77, 0.1) 0%, 
+                rgba(255, 215, 0, 0.1) 50%, 
+                rgba(0, 191, 255, 0.1) 100%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 77, 77, 0.3);
+        }
+
+        .hero span {
+            color: var(--secondary);
+            display: block;
+            font-size: 2.8rem;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            margin: 10px 0;
+            font-weight: 800;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            }
+            to {
+                text-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 
+                            0 0 50px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        .hero p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .hero .subtitle {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-top: 8px;
+            margin-bottom: 25px;
+        }
+
+        /* --- BOTÕES DE CATEGORIA --- */
+        .categories-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            scrollbar-width: none; /* Firefox */
+            background: rgba(10, 10, 10, 0.7);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 77, 77, 0.2);
+        }
+        .categories-scroll::-webkit-scrollbar { display: none; } /* Chrome */
+
+        /* ESTILO DOS BOTÕES (CATEGORIAS E VER OFERTAS) */
+        .cat-btn, .hero-btn {
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            color: var(--text-light);
+            padding: 12px 20px;
+            border-radius: 50px;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            display: inline-block;
+            text-align: center;
+            min-width: max-content;
+        }
+
+        .cat-btn::before, .hero-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .cat-btn:hover, .cat-btn.active, .hero-btn:hover {
+            color: #000;
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+        }
+
+        .cat-btn:hover::before, .cat-btn.active::before, .hero-btn:hover::before {
+            left: 0;
+        }
+
+        /* Botão específico do hero */
+        .hero-btn {
+            margin-top: 10px;
+            font-size: 1rem;
+            padding: 14px 30px;
+            font-weight: 700;
+        }
+
+        /* --- SEÇÕES DE PRODUTOS --- */
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-light);
+            text-shadow: 0 0 20px rgba(255, 77, 77, 0.3);
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 35px;
+            background: var(--gradient);
+            border-radius: 3px;
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        /* --- CARD DO PRODUTO --- */
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 77, 77, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(255, 77, 77, 0.3);
+        }
+
+        /* Badge de Desconto */
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gradient);
+            color: #000;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .product-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: linear-gradient(45deg, #2A2A2A, #333);
+            transition: transform 0.6s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            color: #ffffff;
+            min-height: 55px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .prices {
+            margin-bottom: 15px;
+        }
+
+        .old-price {
+            font-size: 0.8rem;
+            text-decoration: line-through;
+            color: var(--text-gray);
+            opacity: 0.7;
+        }
+
+        .new-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-shopee {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient);
+            color: #000;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 10px;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-shopee:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 77, 0.5);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(26, 26, 26, 0.8));
+            padding: 40px 15px;
+            text-align: center;
+            border-top: 2px solid var(--primary);
+            margin-top: 60px;
+            backdrop-filter: blur(10px);
+        }
+        
+        footer p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .social-link {
+            color: var(--accent);
+            font-weight: bold;
+            margin-top: 15px;
+            display: inline-block;
+            padding: 8px 20px;
+            border: 2px solid var(--accent);
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (min-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero {
+                padding: 50px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero span {
+                font-size: 3.5rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .product-img {
+                height: 180px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                padding: 60px 30px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero span {
+                font-size: 4rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+                max-width: 700px;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .product-img {
+                height: 200px;
+            }
+            
+            .product-title {
+                font-size: 1rem;
+                min-height: 60px;
+            }
+            
+            .btn-shopee {
+                font-size: 0.9rem;
+                padding: 14px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .categories-scroll {
+                padding: 20px;
+            }
+            
+            .cat-btn, .hero-btn {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            
+            .hero-btn {
+                padding: 16px 40px;
+            }
+            
+            .logo img {
+                height: 45px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 25px;
+            }
+            
+            .product-img {
+                height: 220px;
+            }
+            
+            .nav-links {
+                display: flex;
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .nav-links {
+                display: none;
+            }
+            
+            body {
+                background-attachment: scroll;
+            }
+            
+            .categories-scroll {
+                padding: 12px 15px;
+            }
+            
+            .cat-btn {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero span {
+                font-size: 2.4rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .cat-btn, .hero-btn {
+                padding: 9px 14px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Animação de entrada para cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Ordem das animações */
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .product-card:nth-child(8) { animation-delay: 0.8s; }
+        
+        /* Menu Mobile */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            z-index: 99;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu.active {
+            display: block;
+        }
+        
+        .mobile-menu a {
+            display: block;
+            padding: 15px;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 77, 77, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+        
+        .mobile-menu a:hover {
+            color: var(--secondary);
+            background: rgba(255, 77, 77, 0.1);
+        }
+        
+        @media (max-width: 767px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">
+                <!-- SUA LOGO DO POSTIMAGE -->
+                <img src="https://i.postimg.cc/gXtnM1L3/logo-faza.png" alt="Faza Store">
+            </div>
+            <nav class="nav-links">
+                <a href="#eletronicos">Eletrônicos</a>
+                <a href="#utilidades">Utilidades</a>
+                <a href="#skincare">Skincare</a>
+                <a href="#fitness">Fitness</a>
+                <a href="#calcados">Calçados</a>
+            </nav>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#eletronicos">Eletrônicos</a>
+        <a href="#utilidades">Utilidades</a>
+        <a href="#skincare">Skincare</a>
+        <a href="#fitness">Fitness</a>
+        <a href="#calcados">Calçados</a>
+    </div>
+
+    <div class="container">
+        <section class="hero">
+            <h1>ECONOMIZE</h1>
+            <span>MUITO MAIS</span>
+            <p>AQUI!</p>
+            <p class="subtitle">Produtos selecionados com preços exclusivos da Shopee para você.</p>
+            <a href="#eletronicos" class="hero-btn active">Ver Ofertas</a>
+        </section>
+
+        <div class="categories-scroll">
+            <a href="#eletronicos" class="cat-btn">🎧 Eletrônicos</a>
+            <a href="#utilidades" class="cat-btn">🏠 Utilidades</a>
+            <a href="#skincare" class="cat-btn">✨ Skincare</a>
+            <a href="#fitness" class="cat-btn">💪 Fitness</a>
+            <a href="#calcados" class="cat-btn">👟 Calçados</a>
+        </div>
+
+        <!-- ELETRÔNICOS - 6 PRODUTOS -->
+        <div id="eletronicos">
+            <h2 class="section-title">Eletrônicos</h2>
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <span class="discount-badge">-65%</span>
+                    <img src="https://i.postimg.cc/Xvyg783P/Voce-encontra-NA-FAZA-(6).png" alt="Fone Bluetooth" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Relógio T800 Ultra Smart Watch 2025</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 159,00</div>
+                                <div class="new-price">R$ 55,88</div>
+                            </div>
+                        </div>
+                        <a href="https://s.shopee.com.br/3qFu9DSmor" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-68%</span>
+                    <img src="https://i.postimg.cc/WbGzjqQd/Voce-encontra-NA-FAZA-(7).png" alt="Smartwatch" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Kit Carregador Turbo De iPhone Fonte com Cabo Carregamento Rápido 35W</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 39,99</div>
+                                <div class="new-price">R$ 12,99</div>
+                            </div>
+                        </div>
+                        <a href="https://s.shopee.com.br/5VO88asMcs" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-5%</span>
+                    <img src="https://i.postimg.cc/W1cZwvvL/Voce-encontra-NA-FAZA-(8).png" alt="Caixa de Som" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Capinha Premium Magsafe C/ Tampa Suporte Câmera e Kit Lente Proteção iPhone 11 12 13 14 15 16 ProMax</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 34,90</div>
+                                <div class="new-price">R$ 33,15</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-82%</span>
+                    <img src="https://i.postimg.cc/6q7HnXxg/Voce-encontra-NA-FAZA-(9).png" alt="Carregador Turbo" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Caneta Touch Screen Ponta Fina Desenho iPad iPhone Android</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 139,00</div>
+                                <div class="new-price">R$ 24,99</div>
+                            </div>
+                        </div>
+                        <a href="https://s.shopee.com.br/2g3wml3wZ7" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-25%</span>
+                    <img src="https://i.postimg.cc/kM04SvQn/Voce-encontra-NA-FAZA-(10).png" alt="Mouse Gamer" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Smartphone Xiaomi Poco X7 Pro 512GB / 256GB 5G Versão Global NFC Original</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 2.499,00</div>
+                                <div class="new-price">R$ 1.869,00</div>
+                            </div>
+                        </div>
+                        <a href="https://s.shopee.com.br/8KiJXgeFD5" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-45%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm6r9v7t2v6p77" alt="Power Bank" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Power Bank 20000mAh Dupla Saída</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 79,90</div>
+                                <div class="new-price">R$ 43,90</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- UTILIDADES - 6 PRODUTOS -->
+        <div id="utilidades">
+            <h2 class="section-title">Utilidades</h2>
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <span class="discount-badge">-15%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-22100-2f3g4h5j6k" alt="Mini Processador" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Mini Processador de Alimentos USB</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 35,00</div>
+                                <div class="new-price">R$ 29,75</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-25%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-ll26y96k3dok29" alt="Liquidificador" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Liquidificador 500W Jarra de Vidro</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 89,90</div>
+                                <div class="new-price">R$ 67,40</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-30%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm8p1n0i7q8d83" alt="Ferro de Passar" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Ferro de Passar a Vapor 1100W</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 75,00</div>
+                                <div class="new-price">R$ 52,50</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-20%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7r98o-lmnf1i5w7bovc7" alt="Aspirador" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Aspirador de Pó Portátil 2 em 1</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 120,00</div>
+                                <div class="new-price">R$ 96,00</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-35%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm8r2n3v4r8p92" alt="Jogo de Panelas" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Jogo de Panelas Antiaderente 5 Peças</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 199,90</div>
+                                <div class="new-price">R$ 129,90</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-40%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-22100-ukl71yfg62jv03" alt="Kit Organização" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Kit Organização 15 Peças para Casa</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 49,90</div>
+                                <div class="new-price">R$ 29,94</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SKINCARE - 6 PRODUTOS -->
+        <div id="skincare">
+            <h2 class="section-title">Skincare</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="discount-badge">-50%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-skincare123" alt="Sérum Facial" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Sérum Facial Vitamina C 30ml</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 59,90</div>
+                                <div class="new-price">R$ 29,95</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-30%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7r98o-lkj3h2g1f5jg34" alt="Protetor Solar" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Protetor Solar FPS 50 Facial 60g</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 39,90</div>
+                                <div class="new-price">R$ 27,93</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-25%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm8t6n8v9r8r04" alt="Creme Hidratante" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Creme Hidratante Corporal 500ml</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 32,90</div>
+                                <div class="new-price">R$ 24,67</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-40%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7qul5-lk9v2f8g3h4j56" alt="Água Micelar" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Água Micelar 400ml Limpeza Profunda</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 44,90</div>
+                                <div class="new-price">R$ 26,94</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-35%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm8u7p0w1r8s15" alt="Máscara Facial" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Máscara Facial de Argila Verde 100g</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 28,90</div>
+                                <div class="new-price">R$ 18,78</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-20%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7r98o-lkj5m6n7p8q90" alt="Kit Skincare" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Kit Skincare Completo 4 Produtos</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 129,90</div>
+                                <div class="new-price">R$ 103,92</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FITNESS - 6 PRODUTOS -->
+        <div id="fitness">
+            <h2 class="section-title">Fitness</h2>
+            <div class="product-grid">
+                 <div class="product-card">
+                    <span class="discount-badge">-17%</span>
+                    <img src="https://i.postimg.cc/gJCb54sg/Voce-encontra-NA-FAZA-(3).png" alt="Garrafa" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Kit 6 Camisetas Masculinas + 6 Bermudas (Academia)</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 110,97</div>
+                                <div class="new-price">R$ 91,97</div>
+                            </div>
+                        </div>
+                        <a href="https://s.shopee.com.br/5L4hucmCyQ" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-15%</span>
+                    <img src="https://i.postimg.cc/NjHJCYVJ/Voce-encontra-NA-FAZA-(4).png" alt="Faixa Elástica" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Bicicleta Aro 29 KGT Aço Carbono Freios a Disco Suspensão 21 Marchas</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 849,00</div>
+                                <div class="new-price">R$ 719,90</div>
+                            </div>
+                        </div>
+                        <a href="https://s.shopee.com.br/10vilDFIeH" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-70%</span>
+                    <img src="https://i.postimg.cc/YqqjxC4B/Voce-encontra-NA-FAZA-(5).png" alt="Halteres" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Kit com 3 Camisetas Regatas Masculina Longline Dry com Capuz Lisa</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 199,00</div>
+                                <div class="new-price">R$ 59,70</div>
+                            </div>
+                        </div>
+                        <a href="https://s.shopee.com.br/5q0yWi3cKB" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-20%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7qul6-lk9w3g9h4i5j67" alt="Corda" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Corda de Pular Profissional Ajustável</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 24,90</div>
+                                <div class="new-price">R$ 19,92</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-35%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm8w9r2y3r8u37" alt="Esteira" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Esteira Ergométrica Dobrável</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 799,90</div>
+                                <div class="new-price">R$ 519,93</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-15%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7r98o-lkj7n8o9p0q81" alt="Roupas" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Kit Roupas Fitness 3 Peças</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 99,90</div>
+                                <div class="new-price">R$ 84,91</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALÇADOS - 6 PRODUTOS -->
+        <div id="calcados">
+            <h2 class="section-title">Calçados</h2>
+            <div class="product-grid">
+                 <div class="product-card">
+                    <span class="discount-badge">-30%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-tenis789" alt="Tênis Esportivo" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Tênis Esportivo Leve Caminhada</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 120,00</div>
+                                <div class="new-price">R$ 84,00</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-40%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7r98o-lkj9q0r1s9t23" alt="Tênis Casual" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Tênis Casual Masculino Couro Sintético</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 89,90</div>
+                                <div class="new-price">R$ 53,94</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-25%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm8x0s3z4r8v48" alt="Sandália" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Sandália Feminina Conforto Palmilha Macia</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 69,90</div>
+                                <div class="new-price">R$ 52,42</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-35%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7qul7-lk9x4h0i5j6k78" alt="Chinelo" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Chinelo Slide Unissex EVA Conforto</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 39,90</div>
+                                <div class="new-price">R$ 25,93</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-20%</span>
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lm8y1t4a5r8w59" alt="Sapatênis" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Sapatênis Social Masculino</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 149,90</div>
+                                <div class="new-price">R$ 119,92</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="discount-badge">-45%</span>
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7r98o-lkj8o9p0q1r92" alt="Bota" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Bota Feminina Cano Curto Couro</h3>
+                            <div class="prices">
+                                <div class="old-price">R$ 179,90</div>
+                                <div class="new-price">R$ 98,94</div>
+                            </div>
+                        </div>
+                        <a href="LINK_DA_SHOPEE_AQUI" target="_blank" class="btn-shopee">
+                            Comprar Agora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px; opacity: 0.95;">
+                <!-- SUA LOGO NO RODAPÉ -->
+                <img src="https://i.postimg.cc/gXtnM1L3/logo-faza.png" alt="Faza Store" style="height: 45px; filter: drop-shadow(0 0 12px rgba(255, 77, 77, 0.5))">
+            </div>
+            <p>&copy; 2024 Faza Store. Todos os direitos reservados.</p>
+            <a href="https://instagram.com/faza.store" target="_blank" class="social-link">Siga no Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+            });
+            
+            // Fechar menu ao clicar em um link
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                });
+            });
+            
+            // Smooth scroll para âncoras
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
